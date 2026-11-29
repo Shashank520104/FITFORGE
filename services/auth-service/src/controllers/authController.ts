@@ -7,10 +7,10 @@ import { readRefreshCookie, setRefreshCookie } from "../utils/token.js";
 
 const registerSchema = z
   .object({
-    email: z.email().max(254),
+    email: z.string().email().max(254),
     password: z
       .string()
-      .min(12)
+      .min(6)
       .max(72)
       .refine((value) => Buffer.byteLength(value, "utf8") <= 72),
   })
@@ -18,7 +18,7 @@ const registerSchema = z
 
 const loginSchema = z
   .object({
-    email: z.email().max(254),
+    email: z.string().email().max(254),
     password: z
       .string()
       .min(1)

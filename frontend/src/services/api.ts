@@ -54,10 +54,11 @@ export async function readResponse<T>(response: Response): Promise<T> {
     success?: boolean;
   };
   if (!response.ok) {
-    throw new RequestError(
-      result.error?.message ?? "The request could not be completed.",
-      response.status,
-    );
+    const errorMsg =
+      result.error?.message ||
+      (result as any).message ||
+      "The request could not be completed.";
+    throw new RequestError(errorMsg, response.status);
   }
   return result as T;
 }
