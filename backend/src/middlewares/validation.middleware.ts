@@ -5,74 +5,61 @@ const validationMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
-  const { name, email, password, age, sex, weight, height, goal } = req.body;
+  const { email, password } = req.body;
 
-  if (!name || !email || !password || !age || !sex || !weight || !height || !goal) {
+  if (!email || typeof email !== "string" || !email.includes("@")) {
     res.status(400).json({
       success: false,
-      message: "All fields are required"
+      message: "Please enter a valid email address"
     });
     return;
   }
-  if (age < 13 || age > 100) {
-  res.status(400).json({
-    success: false,
-    message: "Age must be between 13 and 100"
-  });
-  return;
-}
-if (weight < 20 || weight > 300) {
-  res.status(400).json({
-    success: false,
-    message: "Weight must be between 20 and 300 kg"
-  });
-  return;
-}
-if (height < 100 || height > 250) {
-  res.status(400).json({
-    success: false,
-    message: "Height must be between 100 and 250 cm"
-  });
-  return;
-}
-if (!["male", "female", "other"].includes(sex)) {
-  res.status(400).json({
-    success: false,
-    message: "Invalid sex value"
-  });
-  return;
-}
-if (
-  ![
+
+  if (!password || typeof password !== "string" || password.length < 6) {
+    res.status(400).json({
+      success: false,
+      message: "Password must be at least 6 characters long"
+    });
+    return;
+  }
+
+  // Populate sensible defaults for profile fields if registering via simplified auth modal
+  req.body.name =
+    req.body.name && String(req.body.name).trim().length >= 2
+      ? String(req.body.name).trim()
+      : email.split("@")[0] || "FitForge Athlete";
+
+  req.body.age =
+    req.body.age && Number(req.body.age) >= 13 && Number(req.body.age) <= 100
+      ? Number(req.body.age)
+      : 24;
+
+  const validSex = ["male", "female", "others"];
+  const sexInput = req.body.sex === "other" ? "others" : req.body.sex;
+  req.body.sex = validSex.includes(sexInput) ? sexInput : "male";
+
+  req.body.weight =
+    req.body.weight && Number(req.body.weight) >= 20 && Number(req.body.weight) <= 300
+      ? Number(req.body.weight)
+      : 70;
+
+  req.body.height =
+    req.body.height && Number(req.body.height) >= 100 && Number(req.body.height) <= 250
+      ? Number(req.body.height)
+      : 175;
+
+  const validGoals = [
     "muscle_gain",
     "fat_loss",
-    "Bodybuilding",
     "powerlifting",
     "athletic_performance",
     "general_fitness"
-  ].includes(goal)
-) {
-  res.status(400).json({
-    success: false,
-    message: "Invalid goal value"
-  });
-  return;
-}
-if (!email.includes("@")) {
-  res.status(400).json({
-    success: false,
-    message: "Please enter a valid email"
-  });
-  return;
-}
-if (password.length < 6) {
-  res.status(400).json({
-    success: false,
-    message: "Password must be at least 6 characters"
-  });
-  return;
-}
-next();
+  ];
+  req.body.goal = validGoals.includes(req.body.goal)
+    ? req.body.goal
+    : "general_fitness";
+
+  next();
 };
 
 export default validationMiddleware;

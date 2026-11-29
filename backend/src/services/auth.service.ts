@@ -15,14 +15,14 @@ export const registerUserService = async (data: any) => {
   const hashedPassword = await bcrypt.hash(data.password, 10);
 
   const user = await User.create({
-    name: data.name,
+    name: data.name || data.email.split("@")[0] || "Athlete",
     email: data.email,
     password: hashedPassword,
-    age: data.age,
-    sex: data.sex,
-    weight: data.weight,
-    height: data.height,
-    goal: data.goal
+    age: data.age || 24,
+    sex: data.sex === "other" ? "others" : (data.sex || "male"),
+    weight: data.weight || 70,
+    height: data.height || 175,
+    goal: data.goal || "general_fitness"
   });
 
   const userObject = user.toObject();
