@@ -10,8 +10,11 @@ export class RequestError extends Error {
 }
 
 export function getApiUrl(path: string): string {
-  const base = (import.meta as any).env?.VITE_API_BASE_URL?.trim();
-  if (!base) return path;
+  let base = (import.meta as any).env?.VITE_API_BASE_URL?.trim();
+  // Auto-correct old typo or default to live Render backend instance
+  if (!base || base === "https://fitforge-backend.onrender.com") {
+    base = "https://fitforge-backend-nkla.onrender.com";
+  }
   const cleanBase = base.endsWith("/") ? base.slice(0, -1) : base;
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   return `${cleanBase}${cleanPath}`;
