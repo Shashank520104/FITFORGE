@@ -5,7 +5,15 @@ import { loadProgressConfig } from "./config.js";
 
 async function migrate(): Promise<void> {
   const config = loadProgressConfig();
-  const pool = new Pool({ connectionString: config.DATABASE_URL });
+  const isCloudPg = Boolean(
+    config.DATABASE_URL.includes("render.com") ||
+      config.DATABASE_URL.includes("dpg-") ||
+      config.DATABASE_URL.includes("sslmode="),
+  );
+  const pool = new Pool({
+    connectionString: config.DATABASE_URL,
+    ssl: isCloudPg ? { rejectUnauthorized: false } : undefined,
+  });
   const client = await pool.connect();
 
   try {

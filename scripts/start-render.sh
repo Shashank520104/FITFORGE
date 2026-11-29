@@ -3,6 +3,21 @@ set -e
 
 echo "=== Starting FITFORGE Backend Cluster on Render ==="
 
+# 0. Global Production Defaults & Resilience Configurations
+export NODE_TLS_REJECT_UNAUTHORIZED="0"
+export PGSSLMODE="no-verify"
+export JWT_SECRET="${JWT_SECRET:-fitforge_jwt_super_secure_production_secret_key_32}"
+export MONGODB_URI="${MONGODB_URI:-mongodb+srv://Shashank:Sharika%40%23520@cluster0.ji4paz6.mongodb.net/FITFORGE?appName=Cluster0}"
+
+# Render PostgreSQL unified connection fallback
+if [ -n "$DATABASE_URL" ]; then
+  export AUTH_DATABASE_URL="${AUTH_DATABASE_URL:-$DATABASE_URL}"
+  export PROFILE_DATABASE_URL="${PROFILE_DATABASE_URL:-$DATABASE_URL}"
+  export PROGRESS_DATABASE_URL="${PROGRESS_DATABASE_URL:-$DATABASE_URL}"
+  export NUTRITION_DATABASE_URL="${NUTRITION_DATABASE_URL:-$DATABASE_URL}"
+  export PERSONALIZATION_DATABASE_URL="${PERSONALIZATION_DATABASE_URL:-$DATABASE_URL}"
+fi
+
 # 1. Run database migrations for all PostgreSQL-backed microservices
 echo "--> Running database migrations..."
 (cd services/auth-service && node dist/migrate.js) || echo "Auth migration finished or skipped"

@@ -8,7 +8,15 @@ async function startServer(): Promise<void> {
   let pool: Pool | undefined;
   try {
     const config = loadPersonalizationConfig();
-    pool = new Pool({ connectionString: config.DATABASE_URL });
+    const isCloudPg = Boolean(
+      config.DATABASE_URL.includes("render.com") ||
+        config.DATABASE_URL.includes("dpg-") ||
+        config.DATABASE_URL.includes("sslmode="),
+    );
+    pool = new Pool({
+      connectionString: config.DATABASE_URL,
+      ssl: isCloudPg ? { rejectUnauthorized: false } : undefined,
+    });
     await pool.query("SELECT 1");
     const server: Server = createPersonalizationApp(pool, config).listen(
       config.PORT,

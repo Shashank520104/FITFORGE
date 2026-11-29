@@ -10,7 +10,15 @@ async function startServer(): Promise<void> {
 
   try {
     const config = loadAuthConfig();
-    pool = new Pool({ connectionString: config.DATABASE_URL });
+    const isCloudPg = Boolean(
+      config.DATABASE_URL.includes("render.com") ||
+        config.DATABASE_URL.includes("dpg-") ||
+        config.DATABASE_URL.includes("sslmode="),
+    );
+    pool = new Pool({
+      connectionString: config.DATABASE_URL,
+      ssl: isCloudPg ? { rejectUnauthorized: false } : undefined,
+    });
     await pool.query("SELECT 1");
 
     server = createAuthApp(pool, config).listen(config.PORT);

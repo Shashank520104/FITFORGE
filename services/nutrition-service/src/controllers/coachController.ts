@@ -82,7 +82,7 @@ export class CoachController {
     res.once("close", cancelOnClose);
 
     try {
-      let response: Response;
+      let response: globalThis.Response;
       try {
         response = await fetch(`${this.config.OLLAMA_BASE_URL}/api/chat`, {
           method: "POST",

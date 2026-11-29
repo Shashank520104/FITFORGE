@@ -14,16 +14,37 @@ import User from "../models/user.model.js";
 import pg from "pg";
 const { Pool } = pg;
 
+const defaultPgConn = process.env.DATABASE_URL;
+const isCloudPg = Boolean(
+  defaultPgConn &&
+    (defaultPgConn.includes("render.com") ||
+      defaultPgConn.includes("dpg-") ||
+      defaultPgConn.includes("sslmode="))
+);
+const sslConfig = isCloudPg ? { rejectUnauthorized: false } : undefined;
+
 const pgAuthPool = new Pool({
-  connectionString: process.env.AUTH_DATABASE_URL || "postgres://fitforge:1bdaa6c87cf72b7d3fc24dc1a49baafde3b5fb7f0e26d763@127.0.0.1:15432/fitforge_auth"
+  connectionString:
+    process.env.AUTH_DATABASE_URL ||
+    defaultPgConn ||
+    "postgres://fitforge:1bdaa6c87cf72b7d3fc24dc1a49baafde3b5fb7f0e26d763@127.0.0.1:15432/fitforge_auth",
+  ssl: sslConfig,
 });
 
 const pgProfilePool = new Pool({
-  connectionString: process.env.PROFILE_DATABASE_URL || "postgres://fitforge:1bdaa6c87cf72b7d3fc24dc1a49baafde3b5fb7f0e26d763@127.0.0.1:15432/fitforge_profile"
+  connectionString:
+    process.env.PROFILE_DATABASE_URL ||
+    defaultPgConn ||
+    "postgres://fitforge:1bdaa6c87cf72b7d3fc24dc1a49baafde3b5fb7f0e26d763@127.0.0.1:15432/fitforge_profile",
+  ssl: sslConfig,
 });
 
 const pgProgressPool = new Pool({
-  connectionString: process.env.PROGRESS_DATABASE_URL || "postgres://fitforge:1bdaa6c87cf72b7d3fc24dc1a49baafde3b5fb7f0e26d763@127.0.0.1:15432/fitforge_progress"
+  connectionString:
+    process.env.PROGRESS_DATABASE_URL ||
+    defaultPgConn ||
+    "postgres://fitforge:1bdaa6c87cf72b7d3fc24dc1a49baafde3b5fb7f0e26d763@127.0.0.1:15432/fitforge_progress",
+  ssl: sslConfig,
 });
 
 export interface PlatformMetrics {

@@ -9,7 +9,15 @@ async function startServer(): Promise<void> {
 
   try {
     const config = loadNutritionConfig();
-    pool = new Pool({ connectionString: config.DATABASE_URL });
+    const isCloudPg = Boolean(
+      config.DATABASE_URL.includes("render.com") ||
+        config.DATABASE_URL.includes("dpg-") ||
+        config.DATABASE_URL.includes("sslmode="),
+    );
+    pool = new Pool({
+      connectionString: config.DATABASE_URL,
+      ssl: isCloudPg ? { rejectUnauthorized: false } : undefined,
+    });
     await pool.query("SELECT 1");
 
     const server: Server = createNutritionApp(pool, config).listen(config.PORT);
