@@ -11,7 +11,7 @@ FITFORGE is an enterprise-grade fitness and nutrition intelligence platform buil
 
 > ### 🌐 Live Demo & Recruiter Preview
 >
-> - **Live Web Application**: [https://a689754805a9c9.lhr.life](https://a689754805a9c9.lhr.life)
+> - **Live Web Application**: fitforge-nas4-lf3kg7p5g-shashank-kumars-projects-099bfac0.vercel.app
 > - **Interactive Swagger API Documentation**: [https://a689754805a9c9.lhr.life/docs/](https://a689754805a9c9.lhr.life/docs/)
 > - **Pre-seeded Recruiter Account**:
 >   - **Email**: `demo@fitforge.dev`
