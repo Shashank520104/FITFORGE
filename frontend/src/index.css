@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="dark"] {
   font-family:
     Inter,
     ui-sans-serif,
@@ -7,22 +8,81 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #1b302c;
-  background: #f6f5f0;
+  color: #e8f0ec;
+  background: #0c1411;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  --canvas: #0c1411;
+  --surface: #15221c;
+  --sidebar-bg: #101c17;
+  --nav-hover: rgba(255, 255, 255, 0.08);
+  --border: #23382e;
+  --ink: #e8f0ec;
+  --muted: #8ca397;
+  --action: #df684a;
+  --action-hover: #e87b60;
+  --positive: #58d68d;
+  --danger: #e74c3c;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --card-bg: #15221c;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+[data-theme="light"] {
+  color: #1b302c;
+  background: #f6f5f0;
   --canvas: #f6f5f0;
   --surface: #ffffff;
+  --sidebar-bg: #edeae2;
+  --nav-hover: rgba(255, 255, 255, 0.7);
   --border: #e4e6df;
   --ink: #1b302c;
   --muted: #68746d;
   --action: #df684a;
+  --action-hover: #c95b42;
   --positive: #42876e;
   --danger: #b84646;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 1.5;
+  --card-shadow: rgba(0, 0, 0, 0.05);
+  --card-bg: #ffffff;
+}
+
+[data-theme="cyberpunk"] {
+  color: #f0f0ff;
+  background: #09081a;
+  --canvas: #09081a;
+  --surface: #141233;
+  --sidebar-bg: #0e0d26;
+  --nav-hover: rgba(255, 42, 133, 0.15);
+  --border: #2c275c;
+  --ink: #f0f0ff;
+  --muted: #8f89c9;
+  --action: #ff2a85;
+  --action-hover: #ff4d9d;
+  --positive: #00f0ff;
+  --danger: #ff3366;
+  --card-shadow: rgba(255, 42, 133, 0.2);
+  --card-bg: #141233;
+}
+
+[data-theme="midnight-gold"] {
+  color: #fdfaf2;
+  background: #090a0c;
+  --canvas: #090a0c;
+  --surface: #131519;
+  --sidebar-bg: #0e1013;
+  --nav-hover: rgba(212, 175, 55, 0.12);
+  --border: #2c2718;
+  --ink: #fdfaf2;
+  --muted: #9c9582;
+  --action: #d4af37;
+  --action-hover: #e5c358;
+  --positive: #58d68d;
+  --danger: #e74c3c;
+  --card-shadow: rgba(212, 175, 55, 0.18);
+  --card-bg: #131519;
 }
 
 * {
@@ -37,6 +97,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 button,
 input,
@@ -48,6 +111,8 @@ button {
 }
 #root {
   min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

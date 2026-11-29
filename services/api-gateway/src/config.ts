@@ -8,6 +8,8 @@ const environmentSchema = z.object({
   PROGRESS_SERVICE_URL: z.url(),
   PROFILE_SERVICE_URL: z.url(),
   PERSONALIZATION_SERVICE_URL: z.url(),
+  COMMUNITY_SERVICE_URL: z.url().default("http://127.0.0.1:5001"),
+  CORS_ORIGIN: z.string().default("*"),
   REDIS_URL: z.url({ protocol: /^rediss?$/ }).default("redis://localhost:6379"),
   JWT_SECRET: z.string().min(32),
   UPSTREAM_TIMEOUT_MS: z.coerce

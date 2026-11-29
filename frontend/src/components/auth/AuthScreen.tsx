@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { readResponse } from "../../services/api.js";
+import { readResponse, getApiUrl } from "../../services/api.js";
 import type { ApiResponse, Session, User } from "../../types/index.js";
 import { BrandMark } from "../common/BrandMark.js";
 
@@ -19,7 +19,7 @@ export function AuthScreen({
     const fields = new FormData(event.currentTarget);
     try {
       const response = await fetch(
-        `/api/v1/auth/${register ? "register" : "login"}`,
+        getApiUrl(`/api/v1/auth/${register ? "register" : "login"}`),
         {
           method: "POST",
           headers: { "content-type": "application/json" },

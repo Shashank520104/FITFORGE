@@ -4,13 +4,20 @@ export type Session = { user: User; accessToken: string };
 
 export type Page =
   | "overview"
+  | "videoCoach"
   | "plans"
+  | "quickLog"
+  | "personalized"
   | "exercises"
   | "nutrition"
   | "activity"
   | "wellness"
   | "progress"
   | "assistant"
+  | "cycleSync"
+  | "subscriptions"
+  | "about"
+  | "leaderboard"
   | "account";
 
 export type ApiResponse<T> = { success: boolean; data: T; total?: Totals };
@@ -87,6 +94,10 @@ export type Profile = {
   experience_level: string | null;
   equipment: string[];
   dietary_preferences: string[];
+  avatar_url?: string | null;
+  bio?: string | null;
+  discipline?: string | null;
+  equipped_badge?: string | null;
 };
 
 export type Food = {

@@ -68,6 +68,72 @@ const userSchema = new mongoose.Schema(
       type: String,
       enum: ["user", "trainer", "admin"],
       default: "user"
+    },
+
+    avatarUrl: {
+      type: String,
+      default: ""
+    },
+
+    bio: {
+      type: String,
+      default: ""
+    },
+
+    discipline: {
+      type: String,
+      enum: ["powerlifting", "weightlifting", "bodybuilding", "general_fitness"],
+      default: "powerlifting"
+    },
+
+    equippedBadge: {
+      type: String,
+      default: "Century Bench"
+    },
+
+    city: {
+      type: String,
+      default: "Pune"
+    },
+
+    state: {
+      type: String,
+      default: "Maharashtra"
+    },
+
+    squatPR: {
+      type: Number,
+      default: 140
+    },
+
+    benchPR: {
+      type: Number,
+      default: 100
+    },
+
+    deadliftPR: {
+      type: Number,
+      default: 180
+    },
+
+    snatchPR: {
+      type: Number,
+      default: 75
+    },
+
+    cleanJerkPR: {
+      type: Number,
+      default: 95
+    },
+
+    streakDays: {
+      type: Number,
+      default: 14
+    },
+
+    totalVolumeKg: {
+      type: Number,
+      default: 48500
     }
   },
   {

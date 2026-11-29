@@ -262,6 +262,32 @@ export function createGatewayApp(
 
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
+
+  // Cross-Origin Resource Sharing (CORS) for Vercel, Netlify, and Cloud Deployments
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Credentials", "true");
+    } else {
+      res.setHeader("Access-Control-Allow-Origin", "*");
+    }
+    res.setHeader(
+      "Access-Control-Allow-Methods",
+      "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    );
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      "Authorization, Content-Type, X-Request-ID, Accept, X-Requested-With",
+    );
+    res.setHeader("Access-Control-Max-Age", "86400");
+
+    if (req.method === "OPTIONS") {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
   app.use((req, res, next) => {
     const requestId = randomUUID();
     requestIds.set(req, requestId);
@@ -418,6 +444,24 @@ export function createGatewayApp(
       AI_COACH_TIMEOUT_MS,
     ),
   );
+  // FITFORGE Community & Desi Nutrition Engine Routes (backend:5001)
+  app.use(
+    ["/api/v1/nutrition/analyze-meal-image", "/api/v1/nutrition/sample-presets"],
+    rateLimit,
+    proxy(config.COMMUNITY_SERVICE_URL, config.UPSTREAM_TIMEOUT_MS, requestIds),
+  );
+  app.use(
+    [
+      "/api/v1/leaderboard",
+      "/api/v1/about",
+      "/api/v1/subscriptions",
+      "/api/v1/gender-workouts",
+      "/api/v1/cycle-sync",
+    ],
+    rateLimit,
+    proxy(config.COMMUNITY_SERVICE_URL, config.UPSTREAM_TIMEOUT_MS, requestIds),
+  );
+
   app.use(
     ["/api/v1/foods", "/api/v1/nutrition"],
     rateLimit,

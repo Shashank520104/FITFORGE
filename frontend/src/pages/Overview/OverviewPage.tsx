@@ -2,6 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { Empty } from "../../components/common/Empty.js";
 import { Notice } from "../../components/common/Notice.js";
 import { Stat } from "../../components/common/Stat.js";
+import {
+  IconPlan,
+  IconVideo,
+  IconLightning,
+  IconCoach,
+} from "../../components/common/Icons.js";
+import { getCleanUsername } from "../../utils/userUtils.js";
 import type {
   ActivityProgressDay,
   ApiResponse,
@@ -189,6 +196,15 @@ export function OverviewPage({
   useEffect(() => {
     void load();
   }, [load]);
+
+  const [coachQuestion, setCoachQuestion] = useState<string | null>(null);
+  const [coachAnswer, setCoachAnswer] = useState<string | null>(null);
+
+  const askCoach = (q: string, a: string) => {
+    setCoachQuestion(q);
+    setCoachAnswer(a);
+  };
+
   const latestWeight = summary?.measurements.at(-1);
   const latestPR = summary?.personalRecords[0];
   const greeting =
@@ -202,7 +218,7 @@ export function OverviewPage({
             <i aria-hidden="true" /> YOUR SPACE, YOUR PACE
           </span>
           <h1>
-            Good {greeting}, {user.email.split("@")[0]}.
+            Good {greeting}, {getCleanUsername(user.email)}.
             <br />
             <em>Show up for you.</em>
           </h1>
@@ -236,6 +252,177 @@ export function OverviewPage({
           </svg>
           <span className="hero-art-note">A little progress, often.</span>
         </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 1. GUIDED "WHERE DO I START?" 3-STEP ONBOARDING PATH         */}
+      {/* ============================================================ */}
+      <section style={{ background: "linear-gradient(135deg, #1b302c 0%, #29483f 100%)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "16px", padding: "1.8rem", marginBottom: "2rem", boxShadow: "0 12px 32px rgba(27,48,44,0.15)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.2rem", flexWrap: "wrap", gap: "0.8rem" }}>
+          <div>
+            <span style={{ background: "#df684a", color: "#fff", fontSize: "0.72rem", fontWeight: 800, padding: "0.2rem 0.65rem", borderRadius: "12px", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+              Quick Start
+            </span>
+            <h2 style={{ margin: "0.4rem 0 0 0", color: "#ffffff", fontSize: "1.35rem", letterSpacing: "-0.01em" }}>
+              Get Started in 3 Simple Steps
+            </h2>
+          </div>
+          <span style={{ fontSize: "0.82rem", color: "#b9cdc4", fontWeight: 500 }}>
+            Set up your routine, check your form, and track your first session
+          </span>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
+          {/* Step 1 */}
+          <div
+            onClick={() => onNavigate("personalized")}
+            style={{ background: "rgba(255, 255, 255, 0.08)", padding: "1.3rem", borderRadius: "12px", border: "1px solid rgba(255, 255, 255, 0.15)", cursor: "pointer", transition: "all 0.15s ease", display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+          >
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#f39c12", marginBottom: "4px" }}>
+                <IconPlan size={15} />
+                <span style={{ fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.05em" }}>STEP 1</span>
+              </div>
+              <h3 style={{ margin: "0.2rem 0 0.5rem 0", color: "#fff", fontSize: "1.05rem" }}>Build Training Split</h3>
+              <p style={{ margin: 0, fontSize: "0.84rem", color: "#d0dbd6", lineHeight: "1.5" }}>
+                Tailored splits for male hypertrophy or female glute focus, paired with high-protein Desi meal plans.
+              </p>
+            </div>
+            <span style={{ marginTop: "1rem", color: "#58d68d", fontSize: "0.85rem", fontWeight: 700 }}>
+              Create Split Now →
+            </span>
+          </div>
+
+          {/* Step 2 */}
+          <div
+            onClick={() => onNavigate("videoCoach")}
+            style={{ background: "rgba(255, 255, 255, 0.08)", padding: "1.3rem", borderRadius: "12px", border: "1px solid rgba(255, 255, 255, 0.15)", cursor: "pointer", transition: "all 0.15s ease", display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+          >
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#df684a", marginBottom: "4px" }}>
+                <IconVideo size={15} />
+                <span style={{ fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.05em" }}>STEP 2</span>
+              </div>
+              <h3 style={{ margin: "0.2rem 0 0.5rem 0", color: "#fff", fontSize: "1.05rem" }}>Learn Proper Technique</h3>
+              <p style={{ margin: 0, fontSize: "0.84rem", color: "#d0dbd6", lineHeight: "1.5" }}>
+                Master squats, bench press, and deadlifts with 4K HD technique videos across Beginner, Intermediate & Advanced.
+              </p>
+            </div>
+            <span style={{ marginTop: "1rem", color: "#58d68d", fontSize: "0.85rem", fontWeight: 700 }}>
+              Watch Video Guides →
+            </span>
+          </div>
+
+          {/* Step 3 */}
+          <div
+            onClick={() => onNavigate("quickLog")}
+            style={{ background: "rgba(255, 255, 255, 0.08)", padding: "1.3rem", borderRadius: "12px", border: "1px solid rgba(255, 255, 255, 0.15)", cursor: "pointer", transition: "all 0.15s ease", display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+          >
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#3498db", marginBottom: "4px" }}>
+                <IconLightning size={15} />
+                <span style={{ fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.05em" }}>STEP 3</span>
+              </div>
+              <h3 style={{ margin: "0.2rem 0 0.5rem 0", color: "#fff", fontSize: "1.05rem" }}>Track Today's Workout</h3>
+              <p style={{ margin: 0, fontSize: "0.84rem", color: "#d0dbd6", lineHeight: "1.5" }}>
+                Record sets, repetitions, and weights in 60 seconds with live volume metrics and automatic 1RM PR calculations.
+              </p>
+            </div>
+            <span style={{ marginTop: "1rem", color: "#58d68d", fontSize: "0.85rem", fontWeight: 700 }}>
+              Log Workout Sets →
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 2. INTERACTIVE AI FITNESS COACH ONBOARDING WIDGET            */}
+      {/* ============================================================ */}
+      <section style={{ background: "var(--surface)", borderRadius: "16px", border: "1px solid var(--border)", padding: "1.6rem", marginBottom: "2rem", boxShadow: "0 4px 18px rgba(0,0,0,0.03)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem", flexWrap: "wrap", gap: "0.8rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
+            <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "#1b302c", color: "#fff", display: "grid", placeItems: "center" }}>
+              <IconCoach size={20} />
+            </div>
+            <div>
+              <h3 style={{ margin: 0, color: "var(--ink)", fontSize: "1.05rem" }}>Personal Training & Nutrition Coach</h3>
+              <small style={{ color: "#2a7a58", fontSize: "0.76rem", fontWeight: 600 }}>Active • Sports Biomechanics & Indian Nutrition</small>
+            </div>
+          </div>
+          <button
+            className="text-button"
+            onClick={() => onNavigate("assistant")}
+            style={{ fontWeight: 700, fontSize: "0.85rem", color: "var(--action)", marginLeft: "auto" }}
+          >
+            Open Full Chat →
+          </button>
+        </div>
+
+        <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: "0 0 1rem 0" }}>
+          Select a common fitness question below for immediate practical guidance:
+        </p>
+
+        {/* Quick Question Pills */}
+        <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", marginBottom: "1.2rem" }}>
+          {[
+            {
+              q: "I'm a complete beginner. What should I do on Day 1?",
+              a: "Welcome to fitness! On Day 1: Do not try to lift heavy or exhaust yourself. Start with a 3-Day Full Body routine. Go to our 'Video Technique Guides' tab and watch the Beginner Goblet Squat and Lat Pulldown tutorials. Perform 3 sets of 10-12 controlled reps. Have 20-25g protein after (e.g. Paneer Bhurji or Boiled Eggs) to help recovery!"
+            },
+            {
+              q: "How can I hit 100g protein on an Indian vegetarian diet?",
+              a: "It is 100% possible with traditional Indian food! Here is the formula: 100g Paneer = 18.5g protein, 50g Soya Chunks = 26g protein, 1.5 Katori Toor/Moong Dal = 12g protein, 1 Katori Curd = 6g protein, 4 Whole Wheat Rotis = 12g protein, and Roasted Chana snack = 12g. Total = 86g to 105g pure protein without buying expensive foreign supplements!"
+            },
+            {
+              q: "Should boys and girls follow different workout plans?",
+              a: "Yes! Female anatomy has a wider pelvic Q-angle and higher volume tolerance due to estrogen, so women thrive on 2:1 Glute/Core emphasis with shorter 60-75s rest. Men's upper-body hypertrophy benefits from progressive mechanical overload on heavy compound presses with 90-120s rest. Check our 'Training Split Generator' tab to generate your custom split!"
+            },
+            {
+              q: "What workouts & foods should women have during period cramps?",
+              a: "During Days 1-5 (Menstrual phase), estrogen is low. Skip heavy spinal deadlifts or HIIT. Do gentle Yin Yoga, Child's pose, and a 20-minute walk. Eat warm Palak Dal (replaces lost iron) and drink warm Turmeric Milk (Haldi Doodh) with ginger tea to naturally relax uterine muscles. Check our 'Cycle-Synced Training' tab for your complete 28-day roadmap!"
+            }
+          ].map((item, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => askCoach(item.q, item.a)}
+              style={{
+                background: coachQuestion === item.q ? "rgba(223, 104, 74, 0.1)" : "var(--canvas)",
+                border: coachQuestion === item.q ? "1px solid var(--action)" : "1px solid var(--border)",
+                color: coachQuestion === item.q ? "var(--action)" : "var(--ink)",
+                padding: "0.55rem 0.95rem",
+                borderRadius: "20px",
+                fontSize: "0.82rem",
+                cursor: "pointer",
+                fontWeight: 600,
+                textAlign: "left",
+                transition: "all 0.15s ease"
+              }}
+            >
+              {item.q}
+            </button>
+          ))}
+        </div>
+
+        {/* Coach Answer Bubble */}
+        {coachAnswer && (
+          <div style={{ background: "rgba(42, 122, 88, 0.08)", border: "1px solid rgba(42, 122, 88, 0.25)", borderRadius: "12px", padding: "1.2rem", marginTop: "1rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
+              <strong style={{ color: "#2a7a58", fontSize: "0.88rem" }}>Coach Advice:</strong>
+              <small style={{ color: "var(--muted)" }}>Tailored for your profile</small>
+            </div>
+            <p style={{ margin: "0 0 0.8rem 0", fontSize: "0.92rem", color: "var(--ink)", lineHeight: "1.7" }}>
+              {coachAnswer}
+            </p>
+            <button
+              className="button primary"
+              style={{ fontSize: "0.78rem", padding: "6px 14px" }}
+              onClick={() => onNavigate("assistant")}
+            >
+              Continue Conversation with Coach →
+            </button>
+          </div>
+        )}
       </section>
       {error && (
         <Notice

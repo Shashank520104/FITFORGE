@@ -9,11 +9,19 @@ export class RequestError extends Error {
   }
 }
 
+export function getApiUrl(path: string): string {
+  const base = (import.meta as any).env?.VITE_API_BASE_URL?.trim();
+  if (!base) return path;
+  const cleanBase = base.endsWith("/") ? base.slice(0, -1) : base;
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  return `${cleanBase}${cleanPath}`;
+}
+
 let refreshPromise: Promise<Session | null> | null = null;
 
 export function refreshSession(): Promise<Session | null> {
   if (!refreshPromise) {
-    refreshPromise = fetch("/api/v1/auth/refresh", {
+    refreshPromise = fetch(getApiUrl("/api/v1/auth/refresh"), {
       method: "POST",
       credentials: "include",
     })
@@ -63,7 +71,7 @@ export function useAuthenticatedRequest(
           headers.set("content-type", "application/json");
         }
         if (token) headers.set("authorization", `Bearer ${token}`);
-        return fetch(path, { ...init, headers, credentials: "include" });
+        return fetch(getApiUrl(path), { ...init, headers, credentials: "include" });
       };
 
       let response = await send(session?.accessToken);
