@@ -7,7 +7,7 @@ echo "=== Starting FITFORGE Backend Cluster on Render ==="
 export NODE_TLS_REJECT_UNAUTHORIZED="0"
 export PGSSLMODE="no-verify"
 export JWT_SECRET="${JWT_SECRET:-fitforge_jwt_super_secure_production_secret_key_32}"
-export MONGODB_URI="${MONGODB_URI:-mongodb+srv://Shashank:Sharika%40%23520@cluster0.ji4paz6.mongodb.net/FITFORGE?appName=Cluster0}"
+export MONGODB_URI="${MONGODB_URI:-mongodb://Shashank:Sharika%40%23520@ac-psuobop-shard-00-00.ji4paz6.mongodb.net:27017,ac-psuobop-shard-00-01.ji4paz6.mongodb.net:27017,ac-psuobop-shard-00-02.ji4paz6.mongodb.net:27017/FITFORGE?ssl=true&replicaSet=atlas-r8ifpy-shard-0&authSource=admin&retryWrites=true&w=majority}"
 
 # Render PostgreSQL unified connection fallback
 if [ -n "$DATABASE_URL" ]; then
