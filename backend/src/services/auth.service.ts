@@ -56,7 +56,7 @@ export const loginUserService = async (
     userId: user._id,
     role:user.role
   },
-  process.env.JWT_SECRET as string,
+  process.env.JWT_SECRET || "fitforge_jwt_super_secure_production_secret_key_32",
   {
     expiresIn: "1d"
   }
